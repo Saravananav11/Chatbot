@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mobile Device Chatbot 🤖</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        #query {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        #query:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        #response {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 200px;
+            white-space: pre-line;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+        }
+        .suggestions {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+        }
+        .suggestions h3 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+        .device-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .device-tag {
+            background: #bbdefb;
+            color: #1976d2;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .device-tag:hover {
+            background: #90caf9;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📱 Mobile Device Chatbot 🤖</h2>
+
+        <div class="chat-container">
+            <div class="input-group">
+                <input type="text" id="query" placeholder="Ask about any mobile device (e.g., 'iPhone 15', 'Samsung Galaxy S24')">
+                <button onclick="send()">🔍 Search</button>
+            </div>
+
+            <div id="loading" class="loading">🔄 Searching device database...</div>
+
+            <pre id="response">👋 Welcome! I'm your mobile device assistant. Ask me about any phone specifications!
+
+💡 Try asking about: iPhone 15, Samsung Galaxy S24, Google Pixel 8, OnePlus 11, or Xiaomi 13</pre>
+        </div>
+
+        <div class="suggestions">
+            <h3>📋 Popular Devices</h3>
+            <div class="device-list">
+                <span class="device-tag" onclick="setQuery('iPhone 15')">iPhone 15</span>
+                <span class="device-tag" onclick="setQuery('iPhone 14')">iPhone 14</span>
+                <span class="device-tag" onclick="setQuery('Samsung Galaxy S24')">Samsung Galaxy S24</span>
+                <span class="device-tag" onclick="setQuery('Samsung Galaxy S23')">Samsung Galaxy S23</span>
+                <span class="device-tag" onclick="setQuery('Google Pixel 8')">Google Pixel 8</span>
+                <span class="device-tag" onclick="setQuery('OnePlus 11')">OnePlus 11</span>
+                <span class="device-tag" onclick="setQuery('Xiaomi 13')">Xiaomi 13</span>
+                <span class="device-tag" onclick="setQuery('MacBook Air M2')">MacBook Air M2</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setQuery(device) {
+            document.getElementById("query").value = device;
+            send();
+        }
+
+        function send() {
+            let query = document.getElementById("query").value.trim();
+            if (!query) {
+                alert("Please enter a device name!");
+                return;
+            }
+
+            let loading = document.getElementById("loading");
+            let response = document.getElementById("response");
+
+            loading.style.display = "block";
+            response.innerText = "🔄 Searching...";
+
+            fetch("/chat?query=" + encodeURIComponent(query))
+                .then(res => res.text())
+                .then(data => {
+                    loading.style.display = "none";
+                    response.innerText = data;
+                })
+                .catch(error => {
+                    loading.style.display = "none";
+                    response.innerText = "❌ Error: " + error.message;
+                });
+        }
+
+        // Allow Enter key to send
+        document.getElementById("query").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                send();
+            }
+        });
+    </script>
+</body>
+</html>

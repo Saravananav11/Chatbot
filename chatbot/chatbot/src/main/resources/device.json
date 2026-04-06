@@ -1,0 +1,112 @@
+[
+  {
+    "name": "iPhone 13",
+    "display": "6.1-inch Super Retina XDR",
+    "processor": "A15 Bionic",
+    "ram": "4GB",
+    "storage": "128GB/256GB/512GB",
+    "camera": "12MP Dual Camera",
+    "battery": "~3240 mAh",
+    "os": "iOS",
+    "features": "Face ID, 5G"
+  },
+  {
+    "name": "iPhone 14",
+    "display": "6.1-inch Super Retina XDR",
+    "processor": "A15 Bionic",
+    "ram": "6GB",
+    "storage": "128GB/256GB/512GB/1TB",
+    "camera": "12MP Dual Camera",
+    "battery": "~3279 mAh",
+    "os": "iOS",
+    "features": "Face ID, 5G, Crash Detection"
+  },
+  {
+    "name": "iPhone 15",
+    "display": "6.1-inch Super Retina XDR",
+    "processor": "A16 Bionic",
+    "ram": "6GB",
+    "storage": "128GB/256GB/512GB/1TB",
+    "camera": "48MP Main + 12MP Ultra Wide",
+    "battery": "~3349 mAh",
+    "os": "iOS",
+    "features": "Face ID, 5G, USB-C, Dynamic Island"
+  },
+  {
+    "name": "Samsung Galaxy S23",
+    "display": "6.1-inch Dynamic AMOLED 2X",
+    "processor": "Snapdragon 8 Gen 2",
+    "ram": "8GB",
+    "storage": "128GB/256GB/512GB",
+    "camera": "50MP Main + 12MP Ultra Wide + 10MP Telephoto",
+    "battery": "3900 mAh",
+    "os": "Android",
+    "features": "IP68, 5G, S Pen support"
+  },
+  {
+    "name": "Samsung Galaxy S24",
+    "display": "6.2-inch Dynamic AMOLED 2X",
+    "processor": "Snapdragon 8 Gen 3",
+    "ram": "8GB",
+    "storage": "128GB/256GB/512GB/1TB",
+    "camera": "50MP Main + 12MP Ultra Wide + 10MP Telephoto",
+    "battery": "4000 mAh",
+    "os": "Android",
+    "features": "IP68, 5G, S Pen support, AI features"
+  },
+  {
+    "name": "Google Pixel 8",
+    "display": "6.2-inch OLED",
+    "processor": "Google Tensor G3",
+    "ram": "8GB",
+    "storage": "128GB/256GB/512GB",
+    "camera": "50MP Main + 12MP Ultra Wide",
+    "battery": "4575 mAh",
+    "os": "Android",
+    "features": "Pure Android, AI camera, 7 years updates"
+  },
+  {
+    "name": "OnePlus 11",
+    "display": "6.7-inch AMOLED",
+    "processor": "Snapdragon 8 Gen 2",
+    "ram": "8GB/16GB",
+    "storage": "128GB/256GB/512GB",
+    "camera": "50MP Main + 48MP Ultra Wide + 32MP Telephoto",
+    "battery": "5000 mAh",
+    "os": "Android",
+    "features": "100W fast charging, 5G, OxygenOS"
+  },
+  {
+    "name": "Xiaomi 13",
+    "display": "6.36-inch AMOLED",
+    "processor": "Snapdragon 8 Gen 2",
+    "ram": "8GB/12GB",
+    "storage": "128GB/256GB/512GB",
+    "camera": "50MP Main + 12MP Ultra Wide + 10MP Telephoto",
+    "battery": "4500 mAh",
+    "os": "Android",
+    "features": "120W fast charging, 5G, MIUI"
+  },
+  {
+    "name": "Dell Inspiron 15",
+    "display": "15.6-inch FHD",
+    "processor": "Intel i5 11th Gen",
+    "ram": "8GB",
+    "storage": "512GB SSD",
+    "camera": "HD Webcam",
+    "battery": "41Wh",
+    "os": "Windows 11",
+    "features": "Fast charging"
+  },
+  {
+    "name": "MacBook Air M2",
+    "display": "13.6-inch Liquid Retina",
+    "processor": "Apple M2",
+    "ram": "8GB/16GB/24GB",
+    "storage": "256GB/512GB/1TB/2TB SSD",
+    "camera": "1080p FaceTime HD",
+    "battery": "Up to 18 hours",
+    "os": "macOS",
+    "features": "All-day battery, MagSafe charging"
+  }
+]
